@@ -1,8 +1,13 @@
 controller:
   replicaCount: 2
+  resources:
+    requests:
+      cpu: 25m
+      memory: 72Mi
   topologySpreadConstraints:
     - maxSkew: 1
       topologyKey: kubernetes.io/hostname
+      nodeTaintsPolicy: Honor
       whenUnsatisfiable: DoNotSchedule
       matchLabelKeys: [pod-template-hash]
       labelSelector:

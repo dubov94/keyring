@@ -17,6 +17,7 @@ spec:
       topologySpreadConstraints:
       - maxSkew: 1
         topologyKey: kubernetes.io/hostname
+        nodeTaintsPolicy: Honor
         whenUnsatisfiable: DoNotSchedule
         matchLabelKeys: [pod-template-hash]
         labelSelector:
