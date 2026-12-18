@@ -6,9 +6,10 @@ metadata:
     app.kubernetes.io/name: janitor
 spec:
   schedule: "* * * * *"
-  concurrencyPolicy: Replace
+  concurrencyPolicy: Forbid
   jobTemplate:
     spec:
+      activeDeadlineSeconds: 180
       template:
         metadata:
           labels:
@@ -18,7 +19,10 @@ spec:
           - name: janitor
             image: dubov94/keyring-janitor:34682c0dff657dc43698b3eee6988df8c433d0a1
             resources:
+              requests:
+                cpu: 25m
               limits:
+                cpu: 400m
                 memory: 256Mi
             env:
             - name: POSTGRES_JDBC_URI
