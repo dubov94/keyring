@@ -1,5 +1,14 @@
 controller:
   replicaCount: 2
+  topologySpreadConstraints:
+    - maxSkew: 1
+      topologyKey: kubernetes.io/hostname
+      whenUnsatisfiable: DoNotSchedule
+      matchLabelKeys: [pod-template-hash]
+      labelSelector:
+        matchLabels:
+          app.kubernetes.io/instance: nginx-ingress
+          app.kubernetes.io/component: controller
   config:
     # Previously `use-forwarded-headers` and `compute-full-forwarded-for`.
     use-proxy-protocol: "true"

@@ -1,5 +1,7 @@
 cluster:
   instances: 2
+  affinity:
+    topologyKey: kubernetes.io/hostname
   storage:
     size: 2Gi
   initdb:
